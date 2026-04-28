@@ -1,0 +1,28 @@
+[project]
+name = "mcp-network-assistant"
+version = "0.1.0"
+description = "MCP Server for Network Engineers - Live Device Connection"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "netmiko>=4.0.0",
+    "textfsm>=1.1.0",
+    "ntc-templates>=4.0.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+]
+
+[tool.setuptools]
+py-modules = ["network_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: marks tests as integration tests (require VPN)",
+]

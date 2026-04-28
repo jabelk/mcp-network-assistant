@@ -1,0 +1,57 @@
+# Device Inventory Configuration Example
+# Copy to devices.yaml and set environment variables for credentials
+#
+# Required environment variables:
+#   DEVICE_USERNAME - SSH username for devices
+#   DEVICE_PASSWORD - SSH password for devices
+
+environments:
+  devnet-sandbox:
+    devices:
+      dist-rtr01:
+        host: "10.10.20.175"
+        device_type: "cisco_xe"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      dist-rtr02:
+        host: "10.10.20.176"
+        device_type: "cisco_xe"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      core-rtr01:
+        host: "10.10.20.173"
+        device_type: "cisco_xr"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      core-rtr02:
+        host: "10.10.20.174"
+        device_type: "cisco_xr"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      dist-sw01:
+        host: "10.10.20.177"
+        device_type: "cisco_nxos"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      dist-sw02:
+        host: "10.10.20.178"
+        device_type: "cisco_nxos"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      edge-sw01:
+        host: "10.10.20.172"
+        device_type: "cisco_ios"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      edge-firewall01:
+        host: "10.10.20.171"
+        device_type: "cisco_asa"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+      internet-rtr01:
+        host: "10.10.20.181"
+        device_type: "cisco_xe"
+        username: "${DEVICE_USERNAME}"
+        password: "${DEVICE_PASSWORD}"
+
+active_environment: devnet-sandbox
